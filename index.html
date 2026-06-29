@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amparo — você não está sozinho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#A8201F;
+    --red-dark:#7A1616;
+    --red-deep:#5C1010;
+    --cream:#FBF7F1;
+    --cream-2:#F3ECE2;
+    --ink:#231A16;
+    --ink-soft:#5C534D;
+    --line:#E4DACB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',Arial,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Fraunces',Georgia,serif;}
+
+  .fade-in{opacity:1;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(165deg,var(--red) 0%,var(--red-dark) 62%,var(--red-deep) 100%);
+    padding:88px 28px 96px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(255,255,255,0.07) 0, transparent 38%),
+      radial-gradient(circle at 84% 78%, rgba(255,255,255,0.06) 0, transparent 42%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; max-width:560px; margin:0 auto;}
+
+  .mark{display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:28px;}
+  .mark svg{width:46px;height:42px;flex-shrink:0;}
+  .wordmark{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:34px; font-weight:600;
+    color:#fff; letter-spacing:5px;
+  }
+  .eyebrow{
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:rgba(255,255,255,0.72); margin-bottom:14px; font-weight:600;
+  }
+  .hero-tagline{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:27px; font-weight:500; font-style:italic;
+    color:#fff; margin-bottom:18px; line-height:1.35;
+  }
+  .hero-sub{
+    font-size:15px; line-height:1.7; color:rgba(255,255,255,0.78);
+    max-width:430px; margin:0 auto 40px;
+  }
+
+  .cta-row{
+    display:flex; gap:10px; max-width:420px; margin:0 auto;
+    background:rgba(255,255,255,0.97);
+    border-radius:10px; padding:5px;
+    box-shadow:0 12px 30px -8px rgba(0,0,0,0.35);
+  }
+  .cta-row input{
+    flex:1; min-width:0; border:none; background:transparent;
+    padding:12px 14px; font-size:14px; font-family:'Inter',sans-serif; color:var(--ink);
+  }
+  .cta-row input:focus{outline:none;}
+  .cta-row input::placeholder{color:#A39A91;}
+  .cta-btn{
+    border:none; background:var(--ink);
+    color:#fff; font-family:'Inter',sans-serif; font-size:13px; font-weight:600;
+    letter-spacing:0.3px; padding:12px 22px; border-radius:7px; cursor:pointer;
+    transition:background .18s ease, transform .12s ease;
+    white-space:nowrap;
+  }
+  .cta-btn:hover{background:var(--red-dark);}
+  .cta-btn:active{transform:scale(0.97);}
+
+  .success-msg{
+    display:none; margin-top:14px; font-size:13px; color:rgba(255,255,255,0.92);
+    background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.18);
+    padding:11px 16px; border-radius:8px; max-width:420px; margin-left:auto; margin-right:auto;
+  }
+  .counter{margin-top:18px; font-size:12px; color:rgba(255,255,255,0.5); letter-spacing:0.4px;}
+
+  /* ---------- SECTIONS ---------- */
+  .section{padding:88px 28px; max-width:760px; margin:0 auto;}
+  .section-eyebrow{
+    font-size:11px; letter-spacing:3px; text-transform:uppercase; font-weight:600;
+    color:var(--red); text-align:center; margin-bottom:14px;
+  }
+  .section-title{
+    font-family:'Fraunces',Georgia,serif; font-size:30px; font-weight:600;
+    color:var(--ink); text-align:center; margin-bottom:14px; letter-spacing:-0.2px;
+  }
+  .section-lede{
+    font-size:15px; color:var(--ink-soft); text-align:center; margin-bottom:48px;
+    max-width:440px; margin-left:auto; margin-right:auto; line-height:1.6;
+  }
+
+  /* story */
+  .story{max-width:600px; margin:0 auto;}
+  .story-quote{
+    position:relative;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:32px 36px 28px;
+    margin-bottom:30px;
+  }
+  .quote-mark{
+    font-family:'Fraunces',Georgia,serif; font-size:54px; color:var(--red);
+    opacity:0.18; line-height:1; position:absolute; top:14px; left:22px;
+  }
+  .story-quote p{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:18px; font-style:italic; color:var(--ink);
+    line-height:1.6; position:relative; z-index:1;
+  }
+  .story-author{
+    font-size:12px; color:var(--red); margin-top:14px; font-weight:600;
+    letter-spacing:0.3px; text-transform:uppercase;
+  }
+  .story-body{font-size:15px; color:var(--ink-soft); line-height:1.85; text-align:center;}
+
+  .rule{height:1px; background:var(--line); max-width:600px; margin:0 auto;}
+
+  /* features */
+  .features{display:flex; flex-wrap:wrap; justify-content:center; gap:14px;}
+  .feat-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:26px 18px; text-align:left; width:166px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .feat-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px -12px rgba(168,32,31,0.22);
+    border-color:#E8C9C8;
+  }
+  .feat-num{
+    font-size:24px; margin-bottom:14px; line-height:1;
+  }
+  .feat-title{font-size:14px; font-weight:600; color:var(--ink); margin-bottom:7px; letter-spacing:0.1px;}
+  .feat-desc{font-size:12.5px; color:var(--ink-soft); line-height:1.55;}
+
+  /* mission */
+  .mission{max-width:540px; margin:0 auto; text-align:center;}
+  .mission p{font-size:16px; color:var(--ink-soft); line-height:1.9;}
+  .mission strong{color:var(--red); font-weight:600;}
+
+  /* footer */
+  .footer{
+    padding:48px 28px 56px; text-align:center;
+    border-top:1px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .footer-mark{display:flex; align-items:center; gap:8px;}
+  .footer-mark svg{width:18px;height:16px;}
+  .footer-word{font-family:'Fraunces',Georgia,serif; font-size:14px; font-weight:600; color:var(--ink); letter-spacing:2px;}
+  .footer-contact{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--ink-soft); text-decoration:none;
+    padding:8px 16px; border:1px solid var(--line); border-radius:30px;
+    transition:border-color .18s ease, color .18s ease;
+  }
+  .footer-contact:hover{border-color:var(--red); color:var(--red);}
+  .footer-contact svg{width:15px; height:15px; flex-shrink:0;}
+  .footer-note{font-size:11px; color:#A39A91; letter-spacing:0.5px;}
+
+  @media (max-width:480px){
+    .hero{padding:64px 20px 72px;}
+    .wordmark{font-size:27px; letter-spacing:3px;}
+    .hero-tagline{font-size:22px;}
+    .section{padding:64px 20px;}
+    .section-title{font-size:24px;}
+    .story-quote{padding:28px 22px 24px;}
+    .story-quote p{font-size:16px;}
+    .cta-row{flex-direction:column; background:transparent; padding:0; gap:8px; box-shadow:none;}
+    .cta-row input{background:rgba(255,255,255,0.97); border-radius:8px; padding:13px 14px;}
+    .cta-btn{border-radius:8px; padding:13px;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="mark fade-in">
+        <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="rgba(255,255,255,0.22)" d="M50,80 C10,52 -10,28 10,8 C22,-4 38,0 50,16 C62,0 78,-4 90,8 C110,28 90,52 50,80 Z"/>
+          <path fill="#fff" d="M50,72 C16,48 -2,26 16,8 C26,-2 40,2 50,16 C60,2 74,-2 84,8 C102,26 84,48 50,72 Z" opacity="0.16"/>
+          <polyline stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"
+            points="18,38 30,38 38,20 46,56 50,34 54,44 62,24 70,38 82,38"/>
+        </svg>
+        <span class="wordmark">AMPARO</span>
+      </div>
+
+      <p class="eyebrow fade-in d1">rede de apoio em momentos de crise</p>
+      <p class="hero-tagline fade-in d1">"Você não está sozinho."</p>
+      <p class="hero-sub fade-in d2">O app de suporte para momentos de crise — porque ninguém deveria enfrentar seus problemas sozinho.</p>
+
+      <div class="fade-in d3">
+        <div class="cta-row">
+          <input type="email" id="email-input" placeholder="seu melhor e-mail" />
+          <button class="cta-btn" onclick="handleSubmit()">quero ser avisado</button>
+        </div>
+        <div class="success-msg" id="success-msg">Obrigado — você será um dos primeiros a conhecer o Amparo.</div>
+        <p class="counter" id="counter">junte-se a quem já quer fazer parte</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <p class="section-eyebrow">a origem</p>
+    <h2 class="section-title">Uma história real</h2>
+    <p class="section-lede">O Amparo nasceu de uma experiência que quase custou uma vida.</p>
+
+    <div class="story">
+      <div class="story-quote">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <p>Tive uma arritmia cardíaca que quase me matou. O que mais me marcou não foi a dor física — foi a agonia de me sentir completamente sozinho em momentos de crise.</p>
+        <p class="story-author">Fundador do Amparo</p>
+      </div>
+      <p class="story-body">
+        Essa experiência revelou um problema que milhões de pessoas enfrentam todos os dias: crises de saúde física e mental acontecem a qualquer hora, e a solidão nesses momentos pode ser tão devastadora quanto a própria crise. O Amparo existe para mudar isso.
+      </p>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="section">
+    <p class="section-eyebrow">o produto</p>
+    <h2 class="section-title">O que o Amparo oferece</h2>
+    <p class="section-lede">Tudo que você precisa em um momento de crise, em um só lugar.</p>
+
+    <div class="features">
+      <div class="feat-card">
+        <div class="feat-num">🚑</div>
+        <p class="feat-title">SOS de emergência</p>
+        <p class="feat-desc">Acione ambulância, SAMU ou plano de saúde em segundos.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">❤️</div>
+        <p class="feat-title">Orientação imediata</p>
+        <p class="feat-desc">O que fazer naquele momento — rápido e claro.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">📝</div>
+        <p class="feat-title">Diário de sintomas</p>
+        <p class="feat-desc">Registre e leve seu histórico para o médico.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">🤝</div>
+        <p class="feat-title">Comunidade</p>
+        <p class="feat-desc">Rede de apoio com quem entende o que você sente.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">🩺</div>
+        <p class="feat-title">Especialistas</p>
+        <p class="feat-desc">Psicólogos, psiquiatras e cardiologistas acessíveis.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="section">
+    <div class="mission">
+      <p class="section-eyebrow">o propósito</p>
+      <h2 class="section-title">Nossa missão</h2>
+      <p>O Amparo foi criado para que <strong>nenhuma pessoa precise enfrentar sozinha</strong> um momento de crise — seja uma arritmia, um ataque de pânico, uma depressão profunda ou qualquer condição que gere medo e solidão. Queremos deixar um legado: <strong>um mundo onde todo mundo tem alguém ao lado</strong>, mesmo que seja pelo celular.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-mark">
+      <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#A8201F" d="M50,72 C16,48 -2,26 16,8 C26,-2 40,2 50,16 C60,2 74,-2 84,8 C102,26 84,48 50,72 Z"/>
+      </svg>
+      <span class="footer-word">AMPARO</span>
+    </div>
+
+    <a class="footer-contact" href="mailto:amparosupportt@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m2 6 10 7 10-7"/>
+      </svg>
+      amparosupportt@gmail.com
+    </a>
+
+    <p class="footer-note">EM DESENVOLVIMENTO COM MUITO PROPÓSITO</p>
+  </footer>
+
+  <script>
+    var count = 47;
+    function handleSubmit() {
+      var input = document.getElementById('email-input');
+      var val = input.value.trim();
+      if (!val || !val.includes('@')) {
+        input.style.outline = '2px solid rgba(200,60,60,0.7)';
+        setTimeout(function(){ input.style.outline = 'none'; }, 1400);
+        return;
+      }
+      count++;
+      document.getElementById('counter').textContent = count + ' pessoas já querem fazer parte';
+      document.getElementById('success-msg').style.display = 'block';
+      input.value = '';
+      input.placeholder = 'e-mail cadastrado!';
+    }
+  </script>
+
+</body>
+</html>
